@@ -1,0 +1,65 @@
+# ─── Python Virtual Environments ───────────────────────────────────────────────
+venv/
+.venv/
+backend/venv/
+# local Python stdlib / site-packages copy
+Lib/
+Scripts/
+Include/
+pyvenv.cfg
+# ─── Python Cache ───────────────────────────────────────────────────────────────
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+*.egg
+
+# ─── Node / Frontend ────────────────────────────────────────────────────────────
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/build/
+.npm/
+
+# ─── Large ML Model Files ───────────────────────────────────────────────────────
+model/*.h5
+model/*.pkl
+model/*.pt
+model/*.pth
+model/*.bin
+model/*.onnx
+model/*.tflite
+*.h5
+*.pkl
+*.pt
+*.pth
+
+# ─── Dataset (large image sets) ─────────────────────────────────────────────────
+dataset/
+
+# ─── Generated / Temp Files ─────────────────────────────────────────────────────
+*.log
+*.tmp
+*.bak
+heatmap_result.jpg
+backend/uploads/
+
+# ─── OS / IDE ───────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.env
+.env.local
+.vscode/
+.idea/
+
+backend/venv/
+venv/
+__pycache__/
+*.pyc
+*.h5
+*.keras
+node_modules/
+dist/

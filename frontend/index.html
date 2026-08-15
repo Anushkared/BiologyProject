@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="MediVision AI - Advanced AI-powered pneumonia detection system using chest X-ray imaging analysis." />
+    <meta name="theme-color" content="#0369a1" />
+    <title>MediVision AI - Pneumonia Detection System</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+      /* Loading screen */
+      body {
+        margin: 0;
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0369a1 100%);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+      }
+      .loader {
+        color: #06b6d4;
+        font-size: 90px;
+        text-indent: -9999em;
+        overflow: hidden;
+        width: 1em;
+        height: 1em;
+        border-radius: 50%;
+        margin: 0 auto;
+        position: relative;
+        -webkit-transform: translateZ(0);
+        -ms-transform: translateZ(0);
+        transform: translateZ(0);
+        -webkit-animation: load6 1.7s infinite ease, round 1.7s infinite ease;
+        animation: load6 1.7s infinite ease, round 1.7s infinite ease;
+      }
+      @-webkit-keyframes load6 {
+        0% {
+          box-shadow: 0 -0.83em 0 -0.4em, 0 -0.83em 0 -0.42em, 0 -0.83em 0 -0.44em, 0 -0.83em 0 -0.58em, 0 -0.83em 0 -0.8em, 0 -0.83em 0 -1.3em;
+        }
+        5%, 95% {
+          box-shadow: 0 -0.83em 0 -0.4em, 0 -0.83em 0 -0.42em, 0 -0.83em 0 -0.44em, 0 -0.83em 0 -0.58em, 0 -0.83em 0 -0.8em, 0 -0.83em 0 -1.3em;
+        }
+        10%, 59% {
+          box-shadow: 0 -0.83em 0 -0.4em, -0.087em -0.825em 0 -0.42em, -0.173em -0.812em 0 -0.44em, -0.256em -0.789em 0 -0.58em, -0.297em -0.775em 0 -0.8em, -0.374em -0.766em 0 -1.3em;
+        }
+        20% {
+          box-shadow: 0 -0.83em 0 -0.4em, -0.262em -0.774em 0 -0.42em, -0.360em -0.758em 0 -0.44em, -0.420em -0.782em 0 -0.58em, -0.425em -0.831em 0 -0.8em, -0.289em -0.935em 0 -1.3em;
+        }
+        39% {
+          box-shadow: 0 -0.83em 0 -0.4em, -0.413em -0.747em 0 -0.42em, -0.707em -0.778em 0 -0.44em, -0.809em -0.904em 0 -0.58em, -0.686em -1.086em 0 -0.8em, -0.263em -1.296em 0 -1.3em;
+        }
+        40% {
+          box-shadow: 0 -0.83em 0 -0.4em, -0.383em -0.775em 0 -0.42em, -0.645em -0.834em 0 -0.44em, -0.734em -1.026em 0 -0.58em, -0.490em -1.244em 0 -0.8em, 0.002em -1.322em 0 -1.3em;
+        }
+        58% {
+          box-shadow: 0 -0.83em 0 -0.4em, -0.215em -0.848em 0 -0.42em, -0.413em -0.949em 0 -0.44em, -0.420em -1.122em 0 -0.58em, -0.111em -1.358em 0 -0.8em, 0.288em -1.344em 0 -1.3em;
+        }
+        59% {
+          box-shadow: 0 -0.83em 0 -0.4em, -0.087em -0.825em 0 -0.42em, -0.173em -0.812em 0 -0.44em, -0.256em -0.789em 0 -0.58em, -0.297em -0.775em 0 -0.8em, -0.374em -0.766em 0 -1.3em;
+        }
+        100% {
+          box-shadow: 0 -0.83em 0 -0.4em, 0 -0.83em 0 -0.42em, 0 -0.83em 0 -0.44em, 0 -0.83em 0 -0.58em, 0 -0.83em 0 -0.8em, 0 -0.83em 0 -1.3em;
+        }
+      }
+      @keyframes load6 {
+        0% {
+          box-shadow: 0 -0.83em 0 -0.4em, 0 -0.83em 0 -0.42em, 0 -0.83em 0 -0.44em, 0 -0.83em 0 -0.58em, 0 -0.83em 0 -0.8em, 0 -0.83em 0 -1.3em;
+        }
+        5%, 95% {
+          box-shadow: 0 -0.83em 0 -0.4em, 0 -0.83em 0 -0.42em, 0 -0.83em 0 -0.44em, 0 -0.83em 0 -0.58em, 0 -0.83em 0 -0.8em, 0 -0.83em 0 -1.3em;
+        }
+        10%, 59% {
+          box-shadow: 0 -0.83em 0 -0.4em, -0.087em -0.825em 0 -0.42em, -0.173em -0.812em 0 -0.44em, -0.256em -0.789em 0 -0.58em, -0.297em -0.775em 0 -0.8em, -0.374em -0.766em 0 -1.3em;
+        }
+        20% {
+          box-shadow: 0 -0.83em 0 -0.4em, -0.262em -0.774em 0 -0.42em, -0.360em -0.758em 0 -0.44em, -0.420em -0.782em 0 -0.58em, -0.425em -0.831em 0 -0.8em, -0.289em -0.935em 0 -1.3em;
+        }
+        39% {
+          box-shadow: 0 -0.83em 0 -0.4em, -0.413em -0.747em 0 -0.42em, -0.707em -0.778em 0 -0.44em, -0.809em -0.904em 0 -0.58em, -0.686em -1.086em 0 -0.8em, -0.263em -1.296em 0 -1.3em;
+        }
+        40% {
+          box-shadow: 0 -0.83em 0 -0.4em, -0.383em -0.775em 0 -0.42em, -0.645em -0.834em 0 -0.44em, -0.734em -1.026em 0 -0.58em, -0.490em -1.244em 0 -0.8em, 0.002em -1.322em 0 -1.3em;
+        }
+        58% {
+          box-shadow: 0 -0.83em 0 -0.4em, -0.215em -0.848em 0 -0.42em, -0.413em -0.949em 0 -0.44em, -0.420em -1.122em 0 -0.58em, -0.111em -1.358em 0 -0.8em, 0.288em -1.344em 0 -1.3em;
+        }
+        59% {
+          box-shadow: 0 -0.83em 0 -0.4em, -0.087em -0.825em 0 -0.42em, -0.173em -0.812em 0 -0.44em, -0.256em -0.789em 0 -0.58em, -0.297em -0.775em 0 -0.8em, -0.374em -0.766em 0 -1.3em;
+        }
+        100% {
+          box-shadow: 0 -0.83em 0 -0.4em, 0 -0.83em 0 -0.42em, 0 -0.83em 0 -0.44em, 0 -0.83em 0 -0.58em, 0 -0.83em 0 -0.8em, 0 -0.83em 0 -0.8em;
+        }
+      }
+      @-webkit-keyframes round {
+        0% { -webkit-transform: rotate(0deg); transform: rotate(0deg); }
+        100% { -webkit-transform: rotate(360deg); transform: rotate(360deg); }
+      }
+      @keyframes round {
+        0% { -webkit-transform: rotate(0deg); transform: rotate(0deg); }
+        100% { -webkit-transform: rotate(360deg); transform: rotate(360deg); }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

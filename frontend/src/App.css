@@ -1,0 +1,56 @@
+body {
+  margin: 0;
+  font-family: Arial;
+  background: #0b1220;
+  color: #e6f0ff;
+}
+
+.app {
+  max-width: 950px;
+  margin: auto;
+  padding: 20px;
+}
+
+.header {
+  text-align: center;
+  padding: 20px;
+}
+
+.section {
+  background: #111c2e;
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: 10px;
+  border: 1px solid #1e2a44;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0;
+}
+
+button {
+  padding: 10px 15px;
+  background: #1e3a8a;
+  border: none;
+  color: white;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+button:hover {
+  background: #2d4fd1;
+}
+
+.imageBox img {
+  width: 100%;
+  margin-top: 10px;
+  border-radius: 10px;
+}
+
+.reportBox {
+  background: #0f1a2b;
+  padding: 15px;
+  border-radius: 8px;
+}
